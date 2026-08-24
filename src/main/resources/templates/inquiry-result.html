@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Transaction Inquiry - Coopbank</title>
+    <style>
+        body { font-family: Helvetica, Arial, sans-serif; background-color: #f4f6f8; margin: 0; padding: 40px; }
+        .card { max-width: 600px; margin: auto; background: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-top: 4px solid #2FADDA; }
+        h2 { color: #2FADDA; margin-top: 0; text-align: center; }
+        .details-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .details-table td { padding: 10px; border-bottom: 1px solid #eee; }
+        .label { font-weight: bold; color: #555; width: 45%; }
+        .value { color: #111; text-align: right; }
+        .btn-container { text-align: center; margin-top: 30px; }
+        .btn { background-color: #2FADDA; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; }
+        .btn:hover { background-color: #1CD5FF; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Transaction Inquiry Result</h2>
+    <table class="details-table">
+        <tr>
+            <td class="label">Reference No (FT):</td>
+            <td class="value" th:text="${receipt.ftNumber}">-</td>
+        </tr>
+        <tr>
+            <td class="label">Status:</td>
+            <td class="value" th:text="${receipt.status}" style="color: green; font-weight: bold;">-</td>
+        </tr>
+        <tr>
+            <td class="label">Payer Name:</td>
+            <td class="value" th:text="${receipt.payerName}">-</td>
+        </tr>
+        <tr>
+            <td class="label">Receiver Name:</td>
+            <td class="value" th:text="${receipt.receiverName}">-</td>
+        </tr>
+        <tr>
+            <td class="label">Transferred Amount:</td>
+            <td class="value" th:text="${receipt.transferredAmount} + ' ETB'" style="font-weight: bold; color: #007c91;">-</td>
+        </tr>
+        <tr>
+            <td class="label">Payment Date &amp; Time:</td>
+            <td class="value" th:text="${receipt.paymentDateTime}">-</td>
+        </tr>
+    </table>
+
+    <div class="btn-container">
+        <!-- Clicking this triggers the download endpoint -->
+        <a th:href="@{/api/receipts/download(ftNumber=${receipt.ftNumber})}" class="btn">Download Official E-Receipt (PDF)</a>
+    </div>
+</div>
+
+</body>
+</html>
